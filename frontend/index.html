@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turismo GeoRedis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <h1>GeoTurismo</h1>
+
+        <div class="section-card">
+            <div class="section-header">Explorar Cercanos</div>
+            <div class="controls-group">
+                
+                <div class="input-row">
+                    <input type="number" id="user-lat" placeholder="Tu Latitud" step="any" value="-34.6037">
+                    <input type="number" id="user-lon" placeholder="Tu Longitud" step="any" value="-58.3816">
+                </div>
+
+                <select id="grupo-select" onchange="cambiarTematica()">
+                    <option value="cervecerias">🍻 Cervecerías Artesanales</option>
+                    <option value="universidades">🎓 Universidades</option>
+                    <option value="farmacias">💊 Farmacias 24h</option>
+                    <option value="emergencias">🚑 Centros de Emergencia</option>
+                    <option value="supermercados">🛒 Supermercados</option>
+                </select>
+                
+                <button class="btn-search" onclick="buscarLugares()">
+                    <i>📍</i> Buscar a 5km
+                </button>
+            </div>
+
+            <div id="resultados" class="results-box">
+                </div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-header">Contribuir al Mapa</div>
+            <div class="controls-group">
+                <input type="text" id="add-nombre" placeholder="Nombre del nuevo lugar">
+                
+                <select id="add-grupo">
+                    <option value="" disabled selected>Elige la categoría...</option>
+                    <option value="cervecerias">🍻 Cervecerías Artesanales</option>
+                    <option value="universidades">🎓 Universidades</option>
+                    <option value="farmacias">💊 Farmacias 24h</option>
+                    <option value="emergencias">🚑 Centros de Emergencia</option>
+                    <option value="supermercados">🛒 Supermercados</option>
+                </select>
+
+                <div class="input-row">
+                    <input type="number" id="add-lat" placeholder="Latitud" step="any">
+                    <input type="number" id="add-lon" placeholder="Longitud" step="any">
+                </div>
+
+                <button class="btn-register" onclick="agregarLugar()">
+                    <i>💾</i> Guardar en Redis
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

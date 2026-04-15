@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  redis-db:
+    image: redis:alpine
+    container_name: redis-db
+    ports:
+      - "6379:6379"
+    networks:
+      - turismo-net
+
+  api-turismo:
+    build: ./backend
+    container_name: api-turismo
+    ports:
+      - "3000:3000"
+    environment:
+      - REDIS_URL=redis://redis-db:6379
+    depends_on:
+      - redis-db
+    networks:
+      - turismo-net
+
+  frontend-turismo:
+    build: ./frontend
+    container_name: frontend-turismo
+    ports:
+      - "8080:80"
+    networks:
+      - turismo-net
+
+networks:
+  turismo-net:
+    driver: bridge

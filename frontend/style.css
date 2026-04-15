@@ -1,0 +1,191 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #00f2fe; 
+    --secondary: #4facfe; 
+    --success: #00e676; 
+    --bg-dark: #121212; 
+    --text-main: #ffffff;
+    --text-muted: #b3b3b3;
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh; 
+    overflow: hidden; 
+    display: flex;
+    justify-content: flex-start; 
+    align-items: center; 
+    padding-left: 5vw; 
+    
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    
+    background-size: contain; 
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; 
+    transition: background-image 0.8s ease-in-out;
+    background-image: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.35)); 
+}
+
+.app-container {
+    background: rgba(0, 0, 0, 0.05); 
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    width: 90%;
+    max-width: 420px; 
+    padding: 15px 25px; 
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    position: relative;
+    z-index: 10;
+}
+
+h1 {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 1.6rem; 
+    letter-spacing: -1px;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+.section-card {
+    background: rgba(0, 0, 0, 0.05); 
+    border-radius: 12px;
+    padding: 12px 15px; 
+    margin-bottom: 10px; 
+    border: 1px solid var(--glass-border);
+}
+
+.section-header {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 8px; 
+    font-weight: 300;
+}
+
+.controls-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; 
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+.input-row input {
+    flex: 1;
+    min-width: 0; 
+}
+
+input, select {
+    width: 100%; 
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--glass-border);
+    padding: 8px 12px; 
+    border-radius: 8px;
+    color: var(--text-main);
+    font-size: 0.85rem; 
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+}
+
+input::placeholder { color: rgba(255,255,255,0.4); }
+option { background: #1a1a1a; color: white; }
+
+button {
+    width: 100%;
+    cursor: pointer;
+    padding: 10px; 
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    font-size: 0.9rem; 
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-search {
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    color: #000;
+}
+
+.btn-register {
+    background: linear-gradient(to right, #00e676, #00c853);
+    color: #000;
+    margin-top: 5px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.results-box {
+    max-height: 80px; 
+    overflow-y: auto;
+    margin-top: 10px;
+    padding-right: 5px;
+}
+
+.results-box::-webkit-scrollbar { width: 5px; }
+.results-box::-webkit-scrollbar-track { background: transparent; }
+.results-box::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+
+.result-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid transparent;
+    font-size: 0.85rem;
+}
+
+.lugar-nombre { color: var(--text-main); }
+.lugar-dist { font-weight: 600; color: var(--success); }
+
+@media (max-width: 768px) {
+    body {
+        justify-content: center;
+        padding-left: 0;
+    }
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance: textfield;
+}
